@@ -9,17 +9,27 @@ function noSearchDefaultPageRender() {
         <h1>Und*ck</h1>
         <p><a href="/docs.html">Browse all bang shortcuts →</a></p>
         <p>DuckDuckGo's bang redirects are too slow. Add the following URL as a custom search engine to your browser. Enables <a href="https://duckduckgo.com/bang.html" target="_blank">all of DuckDuckGo's bangs.</a></p>
+        <p><label for="search-url">Search URL</label></p>
         <div class="url-container"> 
           <input 
             type="text" 
+            id="search-url"
             class="url-input"
             value=""
             readonly 
           />
-          <button class="copy-button">
+          <button class="copy-button" aria-label="Copy search URL">
             <img src="/clipboard.svg" alt="Copy" />
           </button>
         </div>
+        <p><label for="suggestions-url">Suggestions URL (optional)</label></p>
+        <div class="url-container">
+          <input id="suggestions-url" type="text" class="url-input" value="" readonly />
+          <button class="copy-button" aria-label="Copy suggestions URL">
+            <img src="/clipboard.svg" alt="Copy" />
+          </button>
+        </div>
+        <p>Autocomplete sends partial queries to Google through Unduck. Bang searches are unchanged.</p>
       </div>
       <footer class="footer">
         <a href="https://gauravghosh.me" target="_blank" rel="noopener noreferrer">Gaurav Ghosh</a>
@@ -31,20 +41,26 @@ function noSearchDefaultPageRender() {
     </div>
   `;
 
-  const copyButton = app.querySelector<HTMLButtonElement>(".copy-button")!;
-  const copyIcon = copyButton.querySelector("img")!;
-  const urlInput = app.querySelector<HTMLInputElement>(".url-input")!;
+  const urls = [
+    ["search-url", "/?q=%s"],
+    ["suggestions-url", "/api/suggestions?q=%s"],
+  ];
 
-  urlInput.value = `${window.location.origin}/?q=%s`;
+  for (const [id, path] of urls) {
+    const urlInput = app.querySelector<HTMLInputElement>(`#${id}`)!;
+    const copyButton = urlInput.parentElement!.querySelector<HTMLButtonElement>(".copy-button")!;
+    const copyIcon = copyButton.querySelector("img")!;
+    urlInput.value = `${window.location.origin}${path}`;
 
-  copyButton.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(urlInput.value);
-    copyIcon.src = "/clipboard-check.svg";
+    copyButton.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(urlInput.value);
+      copyIcon.src = "/clipboard-check.svg";
 
-    setTimeout(() => {
-      copyIcon.src = "/clipboard.svg";
-    }, 2000);
-  });
+      setTimeout(() => {
+        copyIcon.src = "/clipboard.svg";
+      }, 2000);
+    });
+  }
 }
 
 const defaultBang = bangs.find((b) => b.t === "g");
