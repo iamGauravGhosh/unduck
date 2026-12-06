@@ -13,14 +13,6 @@ Add a custom search engine with this URL:
 https://search.gauravghosh.me/?q=%s
 ```
 
-For address-bar autocomplete, set the browser's optional **Suggestions URL** to:
-
-```text
-https://search.gauravghosh.me/api/suggestions?q=%s
-```
-
-Suggestions are fetched from Google's unofficial autocomplete endpoint through Unduck's Vercel function. As you type, enabled suggestions send partial queries to Unduck and Google. Bang queries intentionally return no suggestions; search redirects continue to work as before. Browsers must support custom suggestion URLs.
-
 Search normally to open Google's **Web** results tab (without AI Overviews), or add a bang to search another website. Google searches, including `!g`, use the `udm=14` URL parameter. Other bangs are unaffected:
 
 | Search | Destination |
